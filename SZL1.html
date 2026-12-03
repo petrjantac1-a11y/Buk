@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e9c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Slovíčka">
+<title>Test německých slovíček</title>
+<style>
+:root{--bg:#f6f4ee;--surface:#fff;--ink:#1d2433;--muted:#667085;--line:#d9d6cb;--accent:#1f4e9c;--ok:#1b7a4b;--okbg:#e3f3ea;--bad:#b3261e;--badbg:#fbe8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--surface:#1d222d;--ink:#eceff5;--muted:#9aa3b5;--line:#343b4b;--accent:#8fb4ff;--ok:#6fd3a0;--okbg:#17372a;--bad:#ff9a92;--badbg:#3b1d1b}}
+:root[data-theme="dark"]{--bg:#14171f;--surface:#1d222d;--ink:#eceff5;--muted:#9aa3b5;--line:#343b4b;--accent:#8fb4ff;--ok:#6fd3a0;--okbg:#17372a;--bad:#ff9a92;--badbg:#3b1d1b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+label{display:block;font:600 14px/1.2 system-ui,sans-serif;margin:14px 0 6px}
+select,input[type=text]{width:100%;font:17px system-ui,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.chk{display:flex;gap:10px;align-items:center;font:15px system-ui,sans-serif;margin:16px 0 0}
+.chk input{width:20px;height:20px}
+button{font:600 16px system-ui,sans-serif;padding:13px 18px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.p,@media (prefers-color-scheme:dark){}
+button.s{background:transparent;color:var(--accent)}
+button.w{width:100%;margin-top:20px}
+.info{margin-top:14px;font:15px system-ui,sans-serif;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 24px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.top{display:flex;justify-content:space-between;font:14px system-ui,sans-serif;color:var(--muted)}
+.q{font-size:34px;line-height:1.2;margin:8px 0 22px;overflow-wrap:anywhere}
+.chars{display:flex;gap:8px;margin:10px 0 0}
+.chars button{flex:1;padding:10px 0;background:var(--surface);color:var(--ink);border-color:var(--line);font-size:18px}
+.acts{display:flex;gap:10px;margin-top:16px}.acts button{flex:1}
+.fb{margin-top:18px;padding:14px;border-radius:10px;font:16px/1.4 system-ui,sans-serif}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb b{font-size:19px;display:block;margin-top:2px;color:var(--ink)}
+.score{font-size:52px;line-height:1;margin:8px 0}
+ul.err{list-style:none;padding:0;margin:16px 0 0}
+ul.err li{padding:10px 0;border-bottom:1px solid var(--line);font:16px/1.35 system-ui,sans-serif}
+ul.err span{color:var(--muted);display:block;font-size:14px}
+.card{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:240px;margin:8px 0 16px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:24px;font:inherit;font-size:32px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.card.back{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.card small{display:block;font:14px system-ui,sans-serif;color:var(--muted);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="setup">
+<h1>Test německých slovíček</h1>
+<p class="sub">Z češtiny do němčiny. U podstatných jmen napiš i člen.</p>
+<div class="row">
+<div><label for="from">Od slova</label><select id="from"></select></div>
+<div><label for="to">Do slova</label><select id="to"></select></div>
+</div>
+<div class="chk"><input type="checkbox" id="shuf" checked><label for="shuf" style="margin:0;font-weight:400">Zamíchat pořadí</label></div>
+<div class="info" id="count"></div>
+<button class="w" id="start">Začít test</button>
+<button class="w s" id="cstart">Učit se s kartičkami</button>
+<button class="w s" id="crev">Opakovat naučené kartičky</button>
+<button class="w s" id="reset" style="border-color:var(--line);color:var(--muted);font-weight:400;margin-top:12px">Vynulovat naučená slovíčka</button>
+</section>
+
+<section id="quiz" hidden>
+<div class="top"><span id="pos"></span><span id="sc"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="q" id="cs"></div>
+<input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="např. der Anfang" aria-label="Německy">
+<div class="chars"><button type="button" data-c="ä">ä</button><button type="button" data-c="ö">ö</button><button type="button" data-c="ü">ü</button><button type="button" data-c="ß">ß</button></div>
+<div class="acts" id="act1"><button class="s" id="idk">Nevím</button><button id="chk">Zkontrolovat</button></div>
+<div id="fb" class="fb" hidden></div>
+<div class="acts" id="act2" hidden><button id="next">Další</button></div>
+</section>
+
+<section id="cards" hidden>
+<div class="top"><span id="cpos"></span><span id="cknown"></span></div>
+<div class="bar"><i id="cprog"></i></div>
+<div id="carea">
+<button type="button" class="card" id="card"></button>
+<div class="acts" id="cbtns" hidden><button class="s" id="cno">Ještě ne</button><button id="cyes">Umím</button></div>
+</div>
+<div id="cdone" hidden><h1 id="cdt">Všechno zvládnuto</h1><p class="sub" id="cds"></p><button class="w" id="cagain">Opakovat naučené kartičky</button></div>
+<button class="w s" id="cexit">Zpět na výběr</button>
+</section>
+
+<section id="result" hidden>
+<h1>Hotovo</h1>
+<div class="score" id="rscore"></div>
+<div class="sub" id="rpct"></div>
+<ul class="err" id="errs"></ul>
+<button class="w" id="retry">Opakovat jen chyby</button>
+<button class="w s" id="again">Nový test</button>
+</section>
+</main>
+
+<script>
+const RAW=`das Abenteuer=dobrodružství
+das Abitur|das Abi|die Reifeprüfung=maturita
+ablegen=složit, odložit
+eine Prüfung ablegen=složit zkoušku
+abschließen=uzavřít, ukončit
+abschreiben=opisovat
+absolvieren=absolvovat
+andererseits=na druhou stranu
+der Anfang=začátek
+von Anfang an=od začátku
+angenehm=příjemný
+die Angst=strach
+Angst haben=mít strach
+anspruchsvoll=náročný
+anwesend=přítomný
+die Arbeitslosigkeit=nezaměstnanost
+der Aufenthalt=pobyt
+aufnehmen=nahrát, přijmout
+aufpassen=dávat pozor
+ausbilden=vzdělávat
+die Ausbildung=vzdělání, výcvik
+der Ausbildungsplatz=učební místo
+auseinanderbrechen=rozlomit se, rozpadnout se
+das Auslandssemester=semestr v zahraničí
+ausschließlich=výlučně
+autoritär=autoritářský
+benoten=ohodnotit, dát známku
+benutzen=používat
+der Bereich=obor, oblast
+berichten=informovat, podat zprávu
+die Berufsausbildung=odborné vzdělání
+beschimpfen=nadávat někomu
+bestehen=obstát, uspět u zkoušky
+blicken=koukat, dívat se
+denken an=myslet na někoho
+dual=duální
+das duale Studium=duální studium
+durchführen=provést
+einerseits=na jedné straně
+eingestellt=zaměřený, naladěný
+endlich=konečně
+die Entscheidung=rozhodnutí
+eine Entscheidung treffen=učinit rozhodnutí
+erfahren=dozvědět se
+der Erfolg=úspěch
+erklären=vysvětlit
+erlauben=povolit
+erlernen=vyučit se, naučit se
+ermöglichen=umožnit
+der Erwachsene|die Erwachsene=dospělý, dospělá
+erzählen=vyprávět
+ewig=věčný
+das Fach=předmět
+der Fachmann=odborník
+das Ferienende=konec prázdnin
+das Fernstudium=dálkové studium
+sich freuen=radovat se
+sich freuen auf=těšit se na
+sich freuen über=mít radost z
+die Geduld=trpělivost
+geduldig=trpělivý
+das Gegenteil=opak, protiklad
+im Gegenteil=naopak
+die Gegenwart=přítomnost
+die Generation=generace
+gerecht=spravedlivý
+das Glück=štěstí
+zum Glück=naštěstí
+glücklich=šťastný
+großzügig=velkorysý, štědrý
+handwerklich=řemeslný
+hassen=nenávidět
+die Hilfe=pomoc
+hilfsbereit=nápomocný
+der Hochschulabschluss=ukončené vysokoškolské vzdělání
+die Hochschule=vysoká škola
+hoffen=doufat
+in sein=být moderní
+industriell=průmyslový
+jedenfalls=v každém případě
+kaufmännisch=obchodní, kupecký
+die Kombination=kombinace
+die Kriminalität=kriminalita
+landwirtschaftlich=zemědělský
+lassen=nechat, dovolit
+lehren=učit
+die Lehrveranstaltung=univerzitní kurz (přednáška, seminář)
+loben=chválit
+locker=uvolněný
+die Lust=chuť, nálada
+Lust haben=mít chuť
+das Medium=médium
+die Meinung=názor
+die Meinung äußern=vyjádřit názor
+mithilfe (von)=pomocí
+die Möglichkeit=možnost
+motivieren=motivovat
+die Nachricht=zpráva
+notwendig=nutný
+ordentlich=pořádný, řádný
+pauken=biflovat se, drilovat se
+das Präsenzstudium=prezenční studium
+rauchen=kouřit
+die Reifeprüfung|das Abitur=maturitní zkouška
+schade=škoda
+schaffen=zvládnout
+der Schulabschluss=ukončení školy
+das Schuljahr=školní rok
+die Schulleistung=školní výkon
+schwänzen=ulejvat se ze školy
+die Schwierigkeit=obtíž
+das Seminar=seminář
+sonst=jinak
+die Sorge=starost
+sich Sorgen machen um=mít starosti o
+sich sorgen um=starat se o
+steigen=stoupat
+streng=přísný
+stressig=stresující
+das Studium=studium
+die Sucht=závislost
+die Tasche=taška
+das Taschengeld=kapesné
+die Teilnahme=účast
+die Tür=dveře
+vor der Tür stehen=stát přede dveřmi, blížit se
+die Universität=univerzita
+sich unterhalten=povídat si, bavit se
+das Unternehmen=podnik
+verbessern=zlepšit
+verbieten=zakázat
+verbringen=trávit
+vergehen=míjet, uplynout
+vergessen=zapomenout
+vertrauenswürdig=důvěryhodný
+verwenden=využít, použít
+vorbei sein=být pryč, skončit
+vorbereitet=připravený
+vorhaben=mít v plánu
+die Vorlesung=přednáška
+vorwiegend=převážně
+wählen=volit, vybrat
+wechseln=střídat, měnit
+weder ... noch ...=ani ... ani ...
+die Wirtschaftskrise=hospodářská krize
+wunderbar=úžasný
+zufrieden mit=spokojený s
+die Zukunft=budoucnost
+der Zukunftsplan=plán do budoucna
+der Zusammenhang=souvislost`.split('\n');
+const ITEMS=RAW.map(l=>{const k=l.indexOf('=');return{de:l.slice(0,k).split('|'),cs:l.slice(k+1)}});
+const $=id=>document.getElementById(id);
+const label=it=>it.de[0].replace(/^(der|die|das)\s+/,'');
+const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[.,;!?]/g,'').replace(/\s+/g,' ').trim();
+const noArt=s=>s.replace(/^(der|die|das)\s+/,'');
+const variants=d=>[norm(d.replace(/\s*\([^)]*\)/g,'')),norm(d.replace(/[()]/g,''))];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let queue=[],i=0,right=0,wrong=[],done=false;
+
+ITEMS.forEach((it,n)=>{const t=(n+1)+'. '+label(it);$('from').add(new Option(t,n));$('to').add(new Option(t,n))});
+$('to').value=ITEMS.length-1;
+const SK='slovicka-v1';
+let store={known:{},prefs:{}};
+try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&typeof o==='object'){store.known=o.known||{};store.prefs=o.prefs||{}}}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(store))}catch(e){}}
+const kid=it=>it.de[0];
+function range(){let a=+$('from').value,b=+$('to').value;if(a>b)[a,b]=[b,a];return ITEMS.slice(a,b+1)}
+function savePrefs(){store.prefs={from:kid(ITEMS[+$('from').value]),to:kid(ITEMS[+$('to').value]),shuf:$('shuf').checked};save()}
+function updCount(){const r=range(),k=r.filter(x=>store.known[kid(x)]).length;
+ $('count').textContent='Vybráno '+r.length+' slovíček: '+label(r[0])+' až '+label(r[r.length-1])+'. Naučeno: '+k+' z '+r.length+'.';
+ $('cstart').textContent='Učit se s kartičkami ('+(r.length-k)+')';$('cstart').disabled=r.length===k;
+ $('crev').textContent='Opakovat naučené kartičky ('+k+')';$('crev').disabled=k===0}
+(function(){const p=store.prefs,f=ITEMS.findIndex(x=>kid(x)===p.from),t=ITEMS.findIndex(x=>kid(x)===p.to);if(f>=0)$('from').value=f;if(t>=0)$('to').value=t;if(typeof p.shuf==='boolean')$('shuf').checked=p.shuf})();
+$('from').onchange=$('to').onchange=()=>{savePrefs();updCount()};$('shuf').onchange=savePrefs;updCount();
+
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(id){['setup','quiz','result','cards'].forEach(s=>$(s).hidden=s!==id);if(id==='setup')updCount();window.scrollTo(0,0)}
+function begin(list){queue=list.slice();if($('shuf').checked)shuffle(queue);i=0;right=0;wrong=[];show('quiz');ask()}
+function ask(){done=false;const it=queue[i];$('pos').textContent=(i+1)+' / '+queue.length;$('sc').textContent='Správně: '+right;$('prog').style.width=(i/queue.length*100)+'%';$('cs').textContent=it.cs;$('ans').value='';$('ans').disabled=false;$('fb').hidden=true;$('act2').hidden=true;$('act1').hidden=false;$('ans').focus()}
+function accepted(it){const out=[];ITEMS.forEach(x=>{if(x.cs===it.cs)x.de.forEach(d=>out.push(d))});return out}
+function grade(skip){
+ if(done)return;done=true;const it=queue[i];const acc=accepted(it);const inp=norm($('ans').value);
+ let ok=false,noArtic=false;
+ if(!skip&&inp){for(const d of acc){const v=variants(d);if(v.includes(inp)){ok=true;break}if(/^(der|die|das)\s/.test(d)&&v.some(x=>noArt(x)===inp))noArtic=true}}
+ const fb=$('fb');fb.hidden=false;
+ const shown=esc(acc.join(' / '));
+ if(ok){right++;fb.className='fb ok';fb.innerHTML='Správně!<b>'+shown+'</b>'}
+ else{wrong.push(it);fb.className='fb bad';fb.innerHTML=(skip?'Správná odpověď:':noArtic?'Skoro. Chybí člen:':'Špatně. Správně:')+'<b>'+shown+'</b>'}
+ $('sc').textContent='Správně: '+right;$('ans').disabled=true;$('act1').hidden=true;$('act2').hidden=false;$('next').focus()}
+function next(){i++;if(i>=queue.length)finish();else ask()}
+function finish(){show('result');$('rscore').textContent=right+' / '+queue.length;$('rpct').textContent='Úspěšnost '+Math.round(right/queue.length*100)+' %';
+ $('errs').innerHTML=wrong.map(w=>'<li>'+esc(accepted(w).join(' / '))+'<span>'+esc(w.cs)+'</span></li>').join('');
+ $('retry').hidden=!wrong.length;window.scrollTo(0,0)}
+$('start').onclick=()=>{let a=+$('from').value,b=+$('to').value;if(a>b)[a,b]=[b,a];begin(ITEMS.slice(a,b+1))};
+$('chk').onclick=()=>grade(false);$('idk').onclick=()=>grade(true);$('next').onclick=next;
+$('retry').onclick=()=>begin(wrong.slice());$('again').onclick=()=>show('setup');
+let deck=[],all=[],known=0,flipped=false,cMode='learn';
+function cBegin(mode){cMode=mode;all=range().filter(x=>!!store.known[kid(x)]===(mode==='review'));deck=all.slice();if($('shuf').checked)shuffle(deck);known=0;$('carea').hidden=false;$('cdone').hidden=true;show('cards');cShow()}
+function cShow(){if(!deck.length){$('carea').hidden=true;$('cdone').hidden=false;$('cdt').textContent=cMode==='learn'?'Všechno zvládnuto':'Opakování hotové';$('cds').textContent=cMode==='learn'?'Všechny kartičky v tomto rozsahu umíš.':'Prošel jsi všechny naučené kartičky.';$('cprog').style.width='100%';$('cpos').textContent='Zbývá 0';return}
+ flipped=false;const it=deck[0];
+ $('card').className='card';$('card').innerHTML=esc(it.cs)+'<small>Klepni pro otočení</small>';$('cbtns').hidden=true;
+ $('cpos').textContent='Zbývá '+deck.length;$('cknown').textContent='Umím: '+known;$('cprog').style.width=known/all.length*100+'%'}
+function cFlip(){if(!deck.length)return;flipped=!flipped;const it=deck[0];
+ $('card').className='card'+(flipped?' back':'');$('card').innerHTML=esc(flipped?it.de.join(' / '):it.cs)+'<small>Klepni pro otočení</small>';$('cbtns').hidden=!flipped}
+$('cstart').onclick=()=>cBegin('learn');
+$('crev').onclick=()=>cBegin('review');
+$('card').onclick=cFlip;
+$('cyes').onclick=()=>{store.known[kid(deck[0])]=1;save();deck.shift();known++;cShow()};
+$('cno').onclick=()=>{if(cMode==='review'){delete store.known[kid(deck[0])];save()}deck.push(deck.shift());cShow()};
+$('cagain').onclick=()=>cBegin('review');
+$('reset').onclick=()=>{if(confirm('Opravdu vynulovat všechna naučená slovíčka?')){store.known={};save();updCount()}};
+$('cexit').onclick=()=>show('setup');
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();grade(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&done&&!$('quiz').hidden)next()});
+document.querySelectorAll('.chars button').forEach(b=>b.onclick=()=>{const a=$('ans');if(a.disabled)return;a.value+=b.dataset.c;a.focus()});
+</script>
+</body>
+</html>
