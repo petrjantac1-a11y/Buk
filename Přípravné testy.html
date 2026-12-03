@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Přípravné testy</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--bd:#e2e0d8;--ac:#2f5bea;--acx:#fff;--ac2:#e8edff;--dn:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#232328;--tx:#efeff2;--mu:#9a9aa3;--bd:#34343b;--ac:#7c9bff;--acx:#10131f;--ac2:#2a3252;--dn:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171a;--card:#232328;--tx:#efeff2;--mu:#9a9aa3;--bd:#34343b;--ac:#7c9bff;--acx:#10131f;--ac2:#2a3252;--dn:#ff7b6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px}
+h1{font-size:20px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 14px}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acx);font-weight:600}
+.tabs,.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--mu);font-weight:600;white-space:nowrap}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.tabs{border-bottom:1px solid var(--bd)}
+.add{font-weight:500}
+.chips{padding:10px 0 4px}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ac2);border-color:var(--ac);color:var(--ac);font-weight:600}
+.chip small{opacity:.7;margin-left:4px}
+.tools{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 2px 10px}
+.tools button{border:0;background:none;color:var(--mu);font-size:13px;padding:4px 0;text-decoration:underline}
+.card{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 12px 12px 14px;margin-bottom:8px;cursor:pointer}
+.card:active{background:var(--ac2)}
+.play{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:13px}
+.ct{flex:1;min-width:0}
+.ct b{display:block;overflow-wrap:anywhere}
+.ct small{color:var(--mu)}
+.ca{display:flex;gap:2px}
+.ca button{border:0;background:none;padding:8px;border-radius:8px;font-size:16px}
+.empty{text-align:center;color:var(--mu);padding:44px 10px}
+.empty .btn{margin-top:12px}
+.note{background:var(--ac2);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;z-index:20}
+.dlg{background:var(--card);width:100%;max-width:520px;border-radius:0 0 16px 16px;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 16px;max-height:92%;overflow:auto}
+@media(min-width:600px){.ov{align-items:center}.dlg{border-radius:16px}}
+.dlg h3{margin:0 0 12px}
+.dlg input[type=text],.dlg select,.dlg textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px}
+.dlg textarea{font:13px ui-monospace,Menlo,monospace;resize:vertical}
+.row{display:flex;gap:8px}
+.row select{flex:1;min-width:0}
+.drop{display:block;border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;color:var(--mu);margin-bottom:6px}
+.drop input{max-width:100%}
+.or{text-align:center;color:var(--mu);font-size:13px;margin:6px 0}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;max-width:90%}
+#viewer{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--bd);background:var(--card)}
+#vtitle{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frame{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>📚 Přípravné testy</h1><button id="addQ" class="btn pri">＋ Test</button></header>
+  <div id="note" class="note" hidden></div>
+  <nav id="subjects" class="tabs"></nav>
+  <nav id="topics" class="chips"></nav>
+  <div id="tools" class="tools"></div>
+  <main id="list"><div class="empty">Načítám…</div></main>
+</div>
+<div id="toast" hidden></div>
+<div id="modal" class="ov" hidden><div class="dlg"><div id="mbody"></div><div class="acts"><button id="mcancel" class="btn">Zrušit</button><button id="mok" class="btn pri">Uložit</button></div></div></div>
+<div id="viewer" hidden>
+  <div class="vbar"><button id="vback" class="btn">← Zpět</button><span id="vtitle"></span><button id="vreload" class="btn" aria-label="Spustit znovu">↻</button></div>
+  <iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"></iframe>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let db=null,tree={subjects:[]},quizzes=[],loaded=false,curHtml='';
+let sel={s:null,t:'all'};
+try{const x=JSON.parse(localStorage.getItem('sel')||'null');if(x&&x.s)sel=x;}catch(e){}
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200);}
+async function w(fn){
+  if(!db){toast('Ukládání teď není dostupné');return false;}
+  try{await fn();return true;}catch(e){console.error(e);toast(e&&e.code==='permission_denied'?'Na úpravy nemáš oprávnění':'Uložení se nezdařilo: '+((e&&(e.code||e.message))||''));return false;}
+}
+function modal(html,onOk,okText){
+  $('#mbody').innerHTML=html;$('#mok').textContent=okText||'Uložit';$('#modal').hidden=false;
+  const close=()=>{$('#modal').hidden=true;};
+  $('#mcancel').onclick=close;
+  $('#mok').onclick=async()=>{$('#mok').disabled=true;let r=false;try{r=await onOk();}catch(e){console.error(e);toast('Chyba: '+((e&&e.message)||e));}finally{$('#mok').disabled=false;}if(r!==false)close();};
+  const f=$('#mbody input[type=text],#mbody textarea');if(f)setTimeout(()=>f.focus(),60);
+}
+$('#modal').onkeydown=e=>{if(e.key==='Enter'&&e.target.type==='text'){e.preventDefault();$('#mok').click();}};
+function nameModal(title,val,cb){
+  modal(`<h3>${esc(title)}</h3><input type="text" id="nm" maxlength="80" value="${esc(val)}">`,()=>{const n=$('#nm').value.trim();if(!n)return false;return cb(n);});
+}
+function confirmModal(text,cb){modal(`<p>${text}</p>`,cb,'Smazat');}
+
+async function saveTree(){const ok=await w(()=>db.doc('meta/tree').set({subjects:tree.subjects}));render();return ok;}
+const curS=()=>tree.subjects.find(x=>x.id===sel.s);
+function titleOf(h){const m=h.match(/<title[^>]*>([\s\S]*?)<\/title>/i);if(!m)return '';const t=document.createElement('textarea');t.innerHTML=m[1];return t.value.replace(/\s+/g,' ').trim();}
+
+function render(){
+  const subs=tree.subjects;
+  if(!subs.find(x=>x.id===sel.s)){sel={s:subs[0]?subs[0].id:null,t:'all'};}
+  const S=curS();
+  if(S&&sel.t!=='all'&&sel.t!=='none'&&!S.topics.find(x=>x.id===sel.t))sel.t='all';
+  try{localStorage.setItem('sel',JSON.stringify(sel));}catch(e){}
+  $('#subjects').innerHTML=subs.map(s=>`<button class="tab${s.id===sel.s?' on':''}" data-s="${s.id}">${esc(s.name)}</button>`).join('')+`<button class="tab add" id="addS">＋ Předmět</button>`;
+  const inS=quizzes.filter(q=>q.subjectId===sel.s);
+  if(S){
+    const none=inS.filter(q=>!q.topicId).length;
+    $('#topics').innerHTML=`<button class="chip${sel.t==='all'?' on':''}" data-t="all">Vše<small>${inS.length}</small></button>`
+      +S.topics.map(t=>`<button class="chip${sel.t===t.id?' on':''}" data-t="${t.id}">${esc(t.name)}<small>${inS.filter(q=>q.topicId===t.id).length}</small></button>`).join('')
+      +(S.topics.length&&none?`<button class="chip${sel.t==='none'?' on':''}" data-t="none">Bez tématu<small>${none}</small></button>`:'')
+      +`<button class="chip" id="addT">＋ Téma</button>`;
+    const topicSel=sel.t!=='all'&&sel.t!=='none';
+    $('#tools').innerHTML=`<button data-a="rs">Přejmenovat předmět</button><button data-a="ds">Smazat předmět</button>`
+      +(topicSel?`<button data-a="rt">Přejmenovat téma</button><button data-a="dt">Smazat téma</button>`:'');
+  }else{$('#topics').innerHTML='';$('#tools').innerHTML='';}
+  const list=$('#list');
+  if(!loaded){list.innerHTML='<div class="empty">Načítám…</div>';return;}
+  if(!S){list.innerHTML=`<div class="empty">Zatím tu nic není.<br>Začni vytvořením prvního předmětu (např. Matematika).<br><button class="btn pri" id="firstS">＋ Nový předmět</button></div>`;return;}
+  let L=inS;
+  if(sel.t==='none')L=L.filter(q=>!q.topicId);else if(sel.t!=='all')L=L.filter(q=>q.topicId===sel.t);
+  L=L.slice().sort((a,b)=>(a.added||0)-(b.added||0));
+  if(!L.length){list.innerHTML=`<div class="empty">V této záložce zatím nejsou žádné testy.<br><button class="btn pri" id="firstQ">＋ Přidat test</button></div>`;return;}
+  list.innerHTML=L.map(q=>{
+    const tn=sel.t==='all'&&q.topicId?((S.topics.find(t=>t.id===q.topicId)||{}).name||''):'';
+    const sz=q.size?Math.max(1,Math.round(q.size/1024))+' kB':'';
+    return `<article class="card" data-id="${q.id}"><span class="play">▶</span><div class="ct"><b>${esc(q.title)}</b><small>${esc([tn,sz].filter(Boolean).join(' · '))}</small></div><div class="ca"><button data-act="edit" aria-label="Upravit">✎</button><button data-act="del" aria-label="Smazat">🗑</button></div></article>`;
+  }).join('');
+}
+
+$('#subjects').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addS')return newSubject();
+  sel={s:b.dataset.s,t:'all'};render();
+};
+function newSubject(){
+  nameModal('Nový předmět','',async n=>{const id=uid();tree.subjects.push({id,name:n,topics:[]});sel={s:id,t:'all'};return saveTree();});
+}
+$('#topics').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addT')return nameModal('Nové téma','',async n=>{const id=uid();curS().topics.push({id,name:n});sel.t=id;return saveTree();});
+  sel.t=b.dataset.t;render();
+};
+$('#tools').onclick=e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  const S=curS();const T=S.topics.find(x=>x.id===sel.t);
+  if(a==='rs')nameModal('Přejmenovat předmět',S.name,async n=>{S.name=n;return saveTree();});
+  if(a==='rt')nameModal('Přejmenovat téma',T.name,async n=>{T.name=n;return saveTree();});
+  if(a==='ds'){
+    const qs=quizzes.filter(q=>q.subjectId===S.id);
+    confirmModal(`Smazat předmět „${esc(S.name)}“ včetně všech témat a testů (${qs.length})? Nelze vrátit zpět.`,async()=>{
+      const ok=await w(async()=>{for(const q of qs){await db.doc('quizzes/'+q.id).delete();await db.doc('html/'+q.id).delete();}});
+      if(!ok)return false;
+      tree.subjects=tree.subjects.filter(x=>x.id!==S.id);return saveTree();
+    });
+  }
+  if(a==='dt'){
+    const qs=quizzes.filter(q=>q.topicId===T.id);
+    confirmModal(`Smazat téma „${esc(T.name)}“? Testy (${qs.length}) zůstanou v předmětu jako „Bez tématu“.`,async()=>{
+      const ok=await w(async()=>{for(const q of qs){await db.doc('quizzes/'+q.id).update({topicId:''});}});
+      if(!ok)return false;
+      S.topics=S.topics.filter(x=>x.id!==T.id);sel.t='all';return saveTree();
+    });
+  }
+};
+$('#list').onclick=e=>{
+  if(e.target.id==='firstS')return newSubject();
+  if(e.target.id==='firstQ')return addQuiz();
+  const card=e.target.closest('.card');if(!card)return;
+  const q=quizzes.find(x=>x.id===card.dataset.id);if(!q)return;
+  const act=e.target.closest('button');
+  if(!act)return openQuiz(q);
+  if(act.dataset.act==='edit')editQuiz(q);
+  if(act.dataset.act==='del')confirmModal(`Smazat test „${esc(q.title)}“?`,()=>w(async()=>{await db.doc('quizzes/'+q.id).delete();await db.doc('html/'+q.id).delete();}));
+};
+
+function selects(s,t){
+  return `<div class="row"><select id="fs">${tree.subjects.map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${esc(x.name)}</option>`).join('')}</select><select id="ft"></select></div>`;
+}
+function fillT(t){
+  const S=tree.subjects.find(x=>x.id===$('#fs').value);
+  $('#ft').innerHTML='<option value="">— bez tématu —</option>'+(S?S.topics:[]).map(x=>`<option value="${x.id}"${x.id===t?' selected':''}>${esc(x.name)}</option>`).join('');
+}
+function wireSel(t){fillT(t);$('#fs').onchange=()=>fillT('');}
+
+$('#addQ').onclick=addQuiz;
+function addQuiz(){
+  if(!tree.subjects.length){toast('Nejdřív vytvoř předmět');return newSubject();}
+  modal(`<h3>Přidat test</h3>${selects(sel.s)}
+    <label class="drop"><input type="file" id="files" accept=".html,.htm,text/html" multiple><br>Vyber jeden nebo více HTML souborů</label>
+    <div class="or">nebo vlož kód</div>
+    <input type="text" id="qt" placeholder="Název testu (nepovinné)">
+    <textarea id="qc" rows="5" placeholder="&lt;html&gt;…"></textarea>`,
+  async()=>{
+    const subjectId=$('#fs').value,topicId=$('#ft').value,files=[...$('#files').files],items=[];
+    for(const f of files){const h=await f.text();items.push({h,title:titleOf(h)||f.name.replace(/\.[^.]+$/,'')});}
+    const code=$('#qc').value.trim();
+    if(!files.length&&code)items.push({h:code,title:$('#qt').value.trim()||titleOf(code)||'Bez názvu'});
+    if(!items.length){toast('Vyber soubor nebo vlož kód');return false;}
+    let n=0;
+    for(const it of items){
+      const size=new Blob([it.h]).size;
+      if(size>245000){toast(`„${it.title}“ je příliš velký (max. asi 240 kB)`);continue;}
+      const id=uid();
+      if(await w(async()=>{await db.doc('html/'+id).set({html:it.h});await db.doc('quizzes/'+id).set({title:it.title,subjectId,topicId,added:Date.now(),size});}))n++;
+    }
+    if(n){sel={s:subjectId,t:topicId||'all'};render();toast(n>1?`Přidáno ${n} testů`:'Test přidán');}
+    return n>0;
+  },'Přidat');
+  $('#fs').value=sel.s;wireSel(sel.t!=='all'&&sel.t!=='none'?sel.t:'');
+}
+function editQuiz(q){
+  modal(`<h3>Upravit test</h3><input type="text" id="nm" maxlength="120" value="${esc(q.title)}">${selects(q.subjectId)}`,async()=>{
+    const title=$('#nm').value.trim();if(!title)return false;
+    const subjectId=$('#fs').value,topicId=$('#ft').value;
+    return w(()=>db.doc('quizzes/'+q.id).update({title,subjectId,topicId}));
+  });
+  wireSel(q.topicId||'');
+}
+
+async function openQuiz(q){
+  $('#vtitle').textContent=q.title;$('#viewer').hidden=false;document.body.style.overflow='hidden';
+  $('#frame').srcdoc='';curHtml='<p style="font-family:sans-serif;padding:20px">Načítám…</p>';$('#frame').srcdoc=curHtml;
+  try{
+    const s=await db.doc('html/'+q.id).get();
+    curHtml=s.exists?s.data().html:'<p style="font-family:sans-serif;padding:20px">Obsah testu nebyl nalezen.</p>';
+    $('#frame').srcdoc=curHtml;
+  }catch(e){toast('Test se nepodařilo načíst');}
+}
+function closeQuiz(){$('#viewer').hidden=true;$('#frame').srcdoc='';document.body.style.overflow='';}
+$('#vback').onclick=closeQuiz;
+$('#vreload').onclick=()=>{$('#frame').srcdoc='';setTimeout(()=>{$('#frame').srcdoc=curHtml;},30);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)$('#modal').hidden=true;else if(!$('#viewer').hidden)closeQuiz();}});
+
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){$('#note').hidden=false;$('#note').textContent='Data se zatím nepodařilo načíst. Zkontroluj připojení.';}},10000);
+  try{db=window.claude?await window.claude.use('db'):null;}catch(e){db=null;}
+  if(!db){clearTimeout(timer);loaded=true;$('#note').hidden=false;$('#note').textContent='Ukládání není dostupné – pro používání databáze testů se přihlas.';render();return;}
+  db.doc('meta/tree').onSnapshot(s=>{
+    const d=s.exists?s.data():null;tree={subjects:JSON.parse(JSON.stringify((d&&d.subjects)||[]))};
+    if(!s.metadata||!s.metadata.fromCache){clearTimeout(timer);$('#note').hidden=true;}
+    loaded=true;render();
+  },e=>{console.error(e);toast('Chyba načítání dat');});
+  db.collection('quizzes').onSnapshot(snap=>{
+    quizzes=snap.docs.map(d=>Object.assign({id:d.id},d.data()));render();
+  },e=>console.error(e));
+})();
+</script>
+</body>
+</html>
